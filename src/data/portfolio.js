@@ -49,22 +49,50 @@ export const skills = {
 export const projects = [
   {
     title: 'IAM-Hunter', repo: 'IAM-Hunter', featured: true,
+    preview: { label: 'IAM analysis workflow', stages: ['IAM inventory', 'Policy graph', 'Ranked findings'] },
+    study: {
+      problem: 'A single policy rarely tells the whole story. Several individually permitted actions can combine into a path to higher privileges.',
+      decision: 'Model identity and permission relationships as a graph in NetworkX. Keep detection rules and scoring weights in YAML so a reviewer can tune them independently.',
+      result: 'Reviewers can trace why a finding was flagged and export the assessment as HTML, JSON or CSV.',
+      evidence: 'blob/master/docs/DESIGN_DECISIONS.md',
+    },
     description: 'Ranks excessive permissions, privilege escalation paths and risky trust relationships in AWS IAM by severity.',
     tags: ['Python', 'AWS IAM', 'boto3', 'Docker', 'pytest'],
   },
   {
     title: 'S3 Sentinel', repo: 'S3-Sentinel', featured: true,
+    preview: { label: 'Bucket assessment workflow', stages: ['S3 inventory', 'Control checks', 'Risk score'] },
+    study: {
+      problem: 'Bucket access, encryption and recovery settings live in separate AWS controls. Checking them one at a time makes it hard to decide what to fix first.',
+      decision: 'Collect findings by control and combine them into a weighted score from 0 to 100. Terraform fixtures provide known misconfigurations to check against.',
+      result: 'One scan produces a prioritized report that can be reviewed in a browser or exported for further analysis.',
+      evidence: 'blob/master/README.md',
+    },
     description: 'Checks S3 bucket policies, access control lists, encryption and versioning. Reports explain how to fix each finding.',
     tags: ['Python', 'AWS S3', 'boto3', 'Docker'],
   },
   {
     title: 'SignalPath', repo: 'signal-path', featured: true,
+    preview: { image: './projects/signalpath.webp', label: 'SignalPath discovery dashboard with demo companies and their scores' },
+    study: {
+      problem: 'Startup research needs consistent scoring while enrichment requests can be expensive to repeat.',
+      decision: 'Keep AI calls server-side, cache enrichment responses and provide a demo workspace with sample companies.',
+      result: 'Visitors can explore rankings without an API key. Configured workspaces can enrich companies without exposing provider keys to the browser.',
+      evidence: 'blob/master/README.md',
+    },
     description: 'Ranks startups against an investment thesis using weighted criteria. Caching and rate limits control requests across AI providers.',
     tags: ['TypeScript', 'Next.js', 'React'],
     demo: 'https://signalpath-ai.vercel.app/',
   },
   {
     title: 'MineControl', repo: 'MineControl', featured: true,
+    preview: { image: './projects/minecontrol.webp', label: 'MineControl public sign-in screen with its Discord login button' },
+    study: {
+      problem: 'Starting a Minecraft server on EC2 usually means giving someone console access or logging in to run commands.',
+      decision: 'Gate the dashboard with Discord OAuth and an allowlist. Use EC2 and Systems Manager to operate the server, with a lock around start and stop actions.',
+      result: 'Authorized players can manage server state from a browser. Idle shutdown limits the time an unused instance stays online.',
+      evidence: 'blob/main/README.md',
+    },
     description: 'Starts, stops and monitors a Minecraft server on EC2 from a private web dashboard without opening the AWS console.',
     tags: ['TypeScript', 'AWS EC2'],
     demo: 'https://mine-control-eta.vercel.app/', loginRequired: true,
