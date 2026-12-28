@@ -20,6 +20,11 @@
     background-size: 15px 15px;
 }
 .project-workflow figcaption { color: #b7d5eb; font-size: .85rem; }
+.finding-preview { background-color: #11262a; }
+.finding-preview div { padding-left: 1rem; border-left: 3px solid #edbd79; }
+.finding-preview code { font-size: .8rem; color: #addacb; }
+.finding-preview strong { display: block; font: 600 clamp(1.2rem, 2.4vw, 1.8rem) var(--font-display); margin-block: .45rem; }
+.finding-preview p { max-width: 38ch; color: #bdd3d0; font: .9rem/1.5 var(--font-sans); }
 .project-workflow ol { display: flex; align-items: stretch; list-style: none; padding: 0; }
 .project-workflow li {
     flex: 1;
@@ -47,4 +52,6 @@
 .project-study dt { font-weight: 600; margin-block: .75rem .25rem; }
 .project-study dd { margin: 0; line-height: 1.6; color: var(--text-secondary); }
 .project-study a { display: inline-block; padding-block: .8rem; }
+.sample-note { margin-top: 1rem; border-inline-start: 2px solid var(--accent-primary); padding-inline-start: .8rem; }
+.sample-note strong { display: block; color: var(--text-primary); }
 .sr-project-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

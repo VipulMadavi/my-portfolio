@@ -54,6 +54,7 @@ export const projects = [
       problem: 'A single policy rarely tells the whole story. Several individually permitted actions can combine into a path to higher privileges.',
       decision: 'Model identity and permission relationships as a graph in NetworkX. Keep detection rules and scoring weights in YAML so a reviewer can tune them independently.',
       result: 'Reviewers can trace why a finding was flagged and export the assessment as HTML, JSON or CSV.',
+      example: 'A reporting role can read every S3 bucket, but its job uses one reports bucket. Review its permissions and scope access to the bucket it needs.',
       evidence: 'blob/master/docs/DESIGN_DECISIONS.md',
     },
     description: 'Ranks excessive permissions, privilege escalation paths and risky trust relationships in AWS IAM by severity.',
@@ -61,7 +62,12 @@ export const projects = [
   },
   {
     title: 'S3 Sentinel', repo: 'S3-Sentinel', featured: true,
-    preview: { label: 'Bucket assessment workflow', stages: ['S3 inventory', 'Control checks', 'Risk score'] },
+    preview: {
+      label: 'Illustrative bucket finding',
+      finding: 'Versioning disabled',
+      resource: 's3://example-archive',
+      remediation: 'Enable versioning to retain earlier object versions.',
+    },
     study: {
       problem: 'Bucket access, encryption and recovery settings live in separate AWS controls. Checking them one at a time makes it hard to decide what to fix first.',
       decision: 'Collect findings by control and combine them into a weighted score from 0 to 100. Terraform fixtures provide known misconfigurations to check against.',

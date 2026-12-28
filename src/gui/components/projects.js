@@ -41,15 +41,21 @@ function renderTags(tags = []) {
   `;
 }
 
+function projectPreview(preview) {
+  if (preview.image) return `<img class="project-screenshot" src="${escapeHtml(preview.image)}" alt="${escapeHtml(preview.label)}" width="1100" height="650" loading="lazy" decoding="async">`;
+  if (preview.finding) return `<figure class="project-workflow finding-preview">
+    <figcaption>${escapeHtml(preview.label)}</figcaption>
+    <div><code>${escapeHtml(preview.resource)}</code><strong>${escapeHtml(preview.finding)}</strong>
+    <p>${escapeHtml(preview.remediation)}</p></div></figure>`;
+  return `<figure class="project-workflow"><figcaption>${escapeHtml(preview.label)}</figcaption>
+        <ol>${preview.stages.map(stage => `<li>${escapeHtml(stage)}</li>`).join('')}</ol></figure>`;
+}
+
 function renderFeaturedCard(project) {
   const { preview, study } = project;
-  const visual = preview.image
-    ? `<img class="project-screenshot" src="${escapeHtml(preview.image)}" alt="${escapeHtml(preview.label)}" width="1100" height="650" loading="lazy" decoding="async">`
-    : `<figure class="project-workflow"><figcaption>${escapeHtml(preview.label)}</figcaption>
-        <ol>${preview.stages.map(stage => `<li>${escapeHtml(stage)}</li>`).join('')}</ol></figure>`;
   return `
     <article id="project-${escapeHtml(project.repo.toLowerCase())}" class="glass-panel project-card showcase-card">
-      ${visual}
+      ${projectPreview(preview)}
       <div class="card-content">
         <h3>${escapeHtml(project.title)}</h3>
         <p>${escapeHtml(project.description)}</p>
@@ -59,6 +65,7 @@ function renderFeaturedCard(project) {
           <summary>Case study<span class="sr-project-title"> for ${escapeHtml(project.title)}</span></summary>
           <dl>${[['Problem', study.problem], ['Design decision', study.decision], ['Result', study.result]].map(([label, value]) =>
             `<dt>${label}</dt><dd>${escapeHtml(value)}</dd>`).join('')}</dl>
+          ${study.example ? `<p class="sample-note"><strong>Illustrative finding</strong> ${escapeHtml(study.example)}</p>` : ''}
           <a href="${escapeHtml(project.github + '/' + study.evidence)}" target="_blank" rel="noopener noreferrer">Project documentation ↗</a>
         </details>
       </div>
