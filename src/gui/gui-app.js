@@ -26,6 +26,7 @@ export function mount(container) {
             <a href="#skills">Skills</a>
             <a href="${escapeHtml(profile.blog)}" target="_blank" rel="noopener noreferrer">Blog ↗</a>
             <a href="#contact">Contact</a>
+            <a href="?mode=shell" class="nav-shell-link" aria-label="Open interactive terminal mode"><span class="shell-prompt-glyph" aria-hidden="true">&gt;_</span> Shell</a>
           </div>
         </div>
       </nav>
@@ -39,7 +40,13 @@ export function mount(container) {
       </main>
 
       <footer class="container footer-text">
-        <p>© ${new Date().getFullYear()} ${escapeHtml(profile.name)} · ${escapeHtml(profile.location)}</p>
+        <div class="footer-inner">
+          <p>© ${new Date().getFullYear()} ${escapeHtml(profile.name)} · ${escapeHtml(profile.location)}</p>
+          <div class="footer-links">
+            <a href="?mode=shell" class="footer-shell-link">&gt;_ Terminal mode</a>
+            <a href="#hero" class="footer-top-link">Back to top ↑</a>
+          </div>
+        </div>
       </footer>
     </div>
   `;
