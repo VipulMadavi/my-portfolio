@@ -1,4 +1,5 @@
 import { fileSystem } from './filesystem.js';
+import { profile } from '../data/portfolio.js';
 import './terminal.css';
 
 export function mount(container) {
@@ -16,11 +17,9 @@ export function mount(container) {
         <div class="output-log" id="output-log" role="log">
           <div class="line">
             <span class="system-msg">
-              Amazon CloudShell (Amazon Linux 2023) [CloudShell-2.0.1]<br>
-              <br>
-              <span class="highlight">       __|  __|_  )</span><br>
-              <span class="highlight">       _|  (     /   </span> Amazon Linux 2023 AMI<br>
-              <span class="highlight">      ___|\\___|___|</span><br>
+              <span class="highlight">${profile.name}</span> · ${profile.location}<br>
+              ${profile.headline}<br>
+              ${profile.availability}<br>
               <br>
               Type "help" for a list of available commands.<br>
               <br>

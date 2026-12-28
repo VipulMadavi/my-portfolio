@@ -29,7 +29,7 @@ export const experience = [{
   ],
 }];
 
-export const achievement = 'Smart India Hackathon 2025 — Top 5 National Finalist';
+export const achievement = 'Smart India Hackathon 2025 — Top 5 National Finalist (Healthcare & MedTech)';
 
 export const credentials = [
   { name: 'Introduction to Cybersecurity', issuer: 'Cisco', date: 'July 2025' },
@@ -41,25 +41,25 @@ export const credentials = [
 
 export const skills = {
   'Languages': ['Python', 'SQL', 'TypeScript', 'JavaScript', 'Bash', 'C++'],
-  'Backend & Web': ['Flask', 'React', 'Next.js', 'MySQL', 'pytest'],
-  'Cloud & Security': ['AWS IAM', 'S3', 'EC2', 'boto3', 'Docker', 'Linux', 'Terraform'],
-  'Data & ML': ['pandas', 'NumPy', 'scikit-learn', 'Matplotlib', 'Jupyter'],
+  'Backend & Web': ['Flask', 'React', 'Next.js', 'MySQL', 'pytest', 'Git'],
+  'Cloud & Security': ['AWS IAM', 'S3', 'EC2', 'boto3', 'Docker', 'Linux', 'Terraform', 'Network Security', 'Log Analysis'],
+  'Data & ML': ['pandas', 'NumPy', 'scikit-learn', 'TensorFlow', 'Matplotlib', 'Jupyter'],
 };
 
 export const projects = [
   {
     title: 'IAM-Hunter', repo: 'IAM-Hunter', featured: true,
-    description: 'Audits AWS IAM policies and trust relationships, then ranks findings by risk so teams can prioritize permission changes.',
-    tags: ['Python', 'AWS IAM', 'boto3', 'pytest'],
+    description: 'Ranks excessive permissions, privilege escalation paths and risky trust relationships in AWS IAM by severity.',
+    tags: ['Python', 'AWS IAM', 'boto3', 'Docker', 'pytest'],
   },
   {
     title: 'S3 Sentinel', repo: 'S3-Sentinel', featured: true,
-    description: 'Checks S3 buckets for public access, risky policies and missing safeguards. Reports explain how to fix each finding.',
+    description: 'Checks S3 bucket policies, access control lists, encryption and versioning. Reports explain how to fix each finding.',
     tags: ['Python', 'AWS S3', 'boto3', 'Docker'],
   },
   {
     title: 'SignalPath', repo: 'signal-path', featured: true,
-    description: 'Ranks startups against an investment thesis using weighted criteria. Caches company research to avoid repeated AI requests.',
+    description: 'Ranks startups against an investment thesis using weighted criteria. Caching and rate limits control requests across AI providers.',
     tags: ['TypeScript', 'Next.js', 'React'],
     demo: 'https://signalpath-ai.vercel.app/',
   },

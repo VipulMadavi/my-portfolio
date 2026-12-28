@@ -8,7 +8,7 @@ const isDevMode = urlParams.get('mode') === 'shell' || urlParams.get('dev') === 
 const view = isDevMode ? import('./terminal/terminal-app.js') : import('./gui/gui-app.js');
 view.then(module => module.mount(app)).catch(error => {
   console.error(error);
-  app.innerHTML = '<p>Portfolio unavailable. <a href="./">Retry</a> or <a href="./resume.pdf">view résumé</a>.</p>';
+  app.insertAdjacentHTML('afterbegin', '<p>Portfolio unavailable. <a href="">Retry</a></p>');
 });
 
 // Initialize Background Effect
