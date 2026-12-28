@@ -1,4 +1,5 @@
 
+import { escapeHtml } from './src/escape.js';
 import { defineConfig } from 'vite';
 import { profile } from './src/data/portfolio.js';
 
@@ -12,8 +13,7 @@ export default defineConfig({
     plugins: [{
         name: 'portfolio-metadata',
         transformIndexHtml(html) {
-            return html.replace(/\{\{(\w+)\}\}/g, (_, key) => fields[key]
-                .replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;'));
+            return html.replace(/\{\{(\w+)\}\}/g, (_, key) => escapeHtml(fields[key]));
         },
     }],
     base: './', // relative base path to ensure flexibility

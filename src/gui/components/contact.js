@@ -1,5 +1,5 @@
 import { profile } from '../../data/portfolio.js';
-import { escapeHtml } from '../escape.js';
+import { escapeHtml } from '../../escape.js';
 
 export function renderContact(element) {
   element.innerHTML = `

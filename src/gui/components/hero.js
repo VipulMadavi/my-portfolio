@@ -1,5 +1,5 @@
 import { achievement, education, profile } from '../../data/portfolio.js';
-import { escapeHtml } from '../escape.js';
+import { escapeHtml } from '../../escape.js';
 
 export function renderHero(element) {
   const gradYear = education.graduation.match(/\d{4}/)?.[0] || education.graduation;

@@ -6,7 +6,7 @@
 [![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Cloud Security](https://img.shields.io/badge/Focus-Cloud%20Security-blueviolet?style=for-the-badge)](https://github.com/VipulMadavi)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![License: Proprietary](https://img.shields.io/badge/License-Proprietary-blue?style=for-the-badge)](LICENSE)
 
 **"Where Cloud Infrastructure meets Terminal Precision."**
 
@@ -26,7 +26,7 @@
 
 - **🎭 Dual-Mode Interface**: Switch between a sleek "Cloud Horizon" GUI and a "Cloud Shell" Developer Terminal.
 - **🛰️ Interactive Network Background**: Powered by Canvas API for a dynamic, neural-link aesthetic.
-- **⚡ Ultra-Lightweight**: Built with Vanilla JS & Vite for sub-second load times.
+- **⚡ Ultra-Lightweight**: Built with Vanilla JS & Vite with no runtime dependencies.
 - **📟 Hidden Terminal**: A professional CLI environment for power users.
 
 ---
@@ -53,7 +53,7 @@ Once inside the shell, try these commands:
 
 - **Frontend**: HTML5, CSS3 (Custom "Cyber-Cloud" Theme), Vanilla JavaScript
 - **Tooling**: Vite, GitHub Pages
-- **Visuals**: Canvas API, Glitch & Typewriter Animations
+- **Visuals**: Canvas API, network graph and glitch animation
 
 ## 🚀 Getting Started
 

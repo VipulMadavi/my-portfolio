@@ -8,17 +8,7 @@ import {
   projects,
 } from '../data/portfolio.js';
 
-const HTML_ESCAPES = {
-  '&': '&amp;',
-  '<': '&lt;',
-  '>': '&gt;',
-  '"': '&quot;',
-  "'": '&#39;',
-};
-
-function escapeHtml(value) {
-  return String(value ?? '').replace(/[&<>"']/g, char => HTML_ESCAPES[char]);
-}
+import { escapeHtml } from '../escape.js';
 
 function safeUrl(value, allowRelative = false) {
   const url = typeof value === 'string' ? value.trim() : '';
@@ -63,7 +53,7 @@ function renderSysInfo() {
     const school = [education.degree, education.college].filter(Boolean).map(escapeHtml).join(' — ');
     if (school) lines.push(school);
     const meta = [];
-    if (education.graduation) meta.push(`Graduation: ${escapeHtml(education.graduation)}`);
+    if (education.graduation) meta.push(`Expected graduation: ${escapeHtml(education.graduation)}`);
     if (education.cgpa) meta.push(`CGPA: ${escapeHtml(education.cgpa)}`);
     if (meta.length) lines.push(meta.join(' | '));
     if (lines.length) sections.push([heading('EDUCATION'), ...lines].join('<br>'));
@@ -136,7 +126,7 @@ function renderProjects() {
 }
 
 function renderContact() {
-  const lines = ['<span class="success">Initializing secure connection...</span>'];
+  const lines = ['<span class="success">Contact details</span>'];
   const rows = [
     ['EMAIL', profile.email ? link(`mailto:${profile.email}`, profile.email) : ''],
     ['LINKEDIN', profile.linkedin ? link(profile.linkedin, displayUrl(profile.linkedin)) : ''],

@@ -1,6 +1,6 @@
 import '../gui.css';
 import { profile } from '../data/portfolio.js';
-import { escapeHtml } from './escape.js';
+import { escapeHtml } from '../escape.js';
 import { renderHero } from './components/hero.js';
 import { renderProjects } from './components/projects.js';
 import { renderQualifications } from './components/qualifications.js';

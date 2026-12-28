@@ -1,5 +1,5 @@
 import { skills } from '../../data/portfolio.js';
-import { escapeHtml } from '../escape.js';
+import { escapeHtml } from '../../escape.js';
 
 export function renderSkills(element) {
   const categoriesHtml = Object.entries(skills).map(([category, items]) => `

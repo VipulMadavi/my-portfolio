@@ -1,3 +1,4 @@
+import { escapeHtml } from '../escape.js';
 import { fileSystem } from './filesystem.js';
 import { profile } from '../data/portfolio.js';
 import './terminal.css';
@@ -17,9 +18,9 @@ export function mount(container) {
         <div class="output-log" id="output-log" role="log">
           <div class="line">
             <span class="system-msg">
-              <span class="highlight">${profile.name}</span> · ${profile.location}<br>
-              ${profile.headline}<br>
-              ${profile.availability}<br>
+              <span class="highlight">${escapeHtml(profile.name)}</span> · ${escapeHtml(profile.location)}<br>
+              ${escapeHtml(profile.headline)}<br>
+              ${escapeHtml(profile.availability)}<br>
               <br>
               Type "help" for a list of available commands.<br>
               <br>
