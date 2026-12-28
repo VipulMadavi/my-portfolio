@@ -40,9 +40,9 @@ The portfolio features a hidden "Developer Shell" mode. You can access it in the
 
 ### ⌨️ Terminal Commands
 Once inside the shell, try these commands:
-- `about` — View professional summary.
-- `skills` — Display technical proficiency.
-- `projects` — List of security & dev projects.
+- `sys_info` — View education, experience, credentials and skills.
+- `projects` — Browse featured and additional projects, source code and demos.
+- `contact` — Find social links, email and résumé.
 - `gui` — Switch back to Graphical Mode.
 - `clear` — Wipe the terminal screen.
 - `help` — Show all available commands.
@@ -72,20 +72,27 @@ To run this project locally:
    npm run dev
    ```
 
+## Updating the profile
+
+Edit [the shared portfolio data](src/data/portfolio.js) for both views. Vite uses the same data for the page title, social descriptions and HTML fallback. Keep résumé links relative to the project and replace [the PDF](public/resume.pdf) when the résumé changes.
+
+Run `node --test` and `npm run build`. Check the homepage, `?mode=shell` and the résumé link in the production preview. Confirm the same graduation date, availability, project links and credentials appear in both views.
+
 ## 📂 Project Structure
 
 ```
 📁 root
     ├── index.html          # Entry point
     ├── src/
+    │   ├── data/           # Shared profile and project data
     │   ├── effects/        # Canvas network-graph animation
     │   ├── gui/            # Graphical Interface Components
     │   ├── terminal/       # Developer Shell Logic
     │   ├── main.js         # Mode Selection Manager
-    │   ├── loader.js       # Loading screen logic
     │   ├── style.css       # Base styles
     │   └── gui.css         # "Cloud Horizon" Theme Styles
-    ├── docs/               # Roadmap, journals, audits
+    ├── ROADMAP.md          # Release plans and progress
+    ├── tests/              # Node regression tests
     └── README.md           # Core Documentation
 ```
 
