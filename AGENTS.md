@@ -22,3 +22,5 @@ Codex coordinates assignments and merges. Start independent edits in separate T3
 | OpenCode | Terminal and separately assigned automated tests |
 
 Feature owners consume the coordinator's agreed data schema. Flag missing fields instead of creating parallel datasets. Keep personal journals, credentials and machine-specific settings out of Git. The coordinator updates the local diary and session log after integration. Treat optional tools such as Memorix as supplementary. Worktrees may lack ignored files, installed dependencies or provider plugins.
+
+On Windows, use `memorix.cmd status` if PowerShell blocks the script wrapper. Check that the project ID matches the parent checkout before relying on project memory. Use the coordinator for handoffs across providers. Do not assume shared chat history or a shared MCP connection.

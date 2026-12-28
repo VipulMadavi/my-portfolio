@@ -2,6 +2,12 @@
 
 ## December 2026 refresh
 
+### Phase 1.5 — collaboration setup, 2026-12-29
+
+- [x] Record file ownership and integration rules in AGENTS.md. Validate portable UI, content and regression skills.
+- [x] Run independent read-only checks in three isolated T3 worktrees. All three providers discovered their assigned skills and the repository instructions.
+- [x] Check Memorix project identity across the parent and worktrees. Native MCP access varies by provider. Keep shared decisions in Git.
+
 ### Phase 1 — local verification, 2026-12-29
 
 - [x] Patch the four flagged packages within the current dependency ranges. Production build passed and npm audit reported zero findings.
