@@ -1,9 +1,10 @@
 import '../gui.css';
-import { renderTicker } from './components/ticker.js';
+import { profile } from '../data/portfolio.js';
+import { escapeHtml } from './escape.js';
 import { renderHero } from './components/hero.js';
-import { renderSkills } from './components/skills.js';
-import { renderQualifications } from './components/qualifications.js';
 import { renderProjects } from './components/projects.js';
+import { renderQualifications } from './components/qualifications.js';
+import { renderSkills } from './components/skills.js';
 import { renderContact } from './components/contact.js';
 
 export function mount(container) {
@@ -20,38 +21,34 @@ export function mount(container) {
           </div>
           <div class="nav-links" id="nav-links">
             <a href="#hero">Home</a>
-            <a href="#skills">Skills</a>
-            <a href="#qualifications">Profile</a>
             <a href="#projects">Projects</a>
-            <a href="https://vipulnotes.hashnode.dev/" target="_blank" rel="noopener noreferrer">Blog ↗</a>
+            <a href="#qualifications">Profile</a>
+            <a href="#skills">Skills</a>
+            <a href="${escapeHtml(profile.blog)}" target="_blank" rel="noopener noreferrer">Blog ↗</a>
             <a href="#contact">Contact</a>
           </div>
         </div>
       </nav>
-      
+
       <main>
         <section id="hero"></section>
-        <section id="skills" class="container section-pad"></section>
-        <section id="qualifications" class="container section-pad"></section>
         <section id="projects" class="container section-pad"></section>
+        <section id="qualifications" class="container section-pad"></section>
+        <section id="skills" class="container section-pad"></section>
         <section id="contact" class="container section-pad"></section>
       </main>
 
-      <div id="ticker-container"></div>
-
       <footer class="container footer-text">
-        <p>© ${new Date().getFullYear()} Vipul Madavi. Secure by Design.</p>
+        <p>© ${new Date().getFullYear()} ${escapeHtml(profile.name)} · ${escapeHtml(profile.location)}</p>
       </footer>
     </div>
   `;
 
-  // Mount Components
   renderHero(container.querySelector('#hero'));
-  renderSkills(container.querySelector('#skills'));
-  renderQualifications(container.querySelector('#qualifications'));
   renderProjects(container.querySelector('#projects'));
+  renderQualifications(container.querySelector('#qualifications'));
+  renderSkills(container.querySelector('#skills'));
   renderContact(container.querySelector('#contact'));
-  renderTicker(container.querySelector('#ticker-container'));
 
   const toggle = container.querySelector('.menu-toggle');
   const links = container.querySelector('.nav-links');

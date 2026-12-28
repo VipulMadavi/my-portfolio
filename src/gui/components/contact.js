@@ -1,15 +1,18 @@
+import { profile } from '../../data/portfolio.js';
+import { escapeHtml } from '../escape.js';
+
 export function renderContact(element) {
   element.innerHTML = `
     <div class="glass-panel contact-box">
-      <h2>Initialize Connection</h2>
-      <p>
-        Third Year Student • Cloud Security • DevSecOps<br>
-        Open for Internships.
-      </p>
-      <a href="mailto:vipulmadavi1509@gmail.com" class="btn btn-primary">Send Signal</a>
+      <h2>Contact</h2>
+      <p>${escapeHtml(profile.availability)} · ${escapeHtml(profile.location)}</p>
+      <p class="contact-headline">${escapeHtml(profile.headline)}</p>
+      <a href="mailto:${escapeHtml(profile.email)}" class="btn btn-primary">${escapeHtml(profile.email)}</a>
       <div class="social-links-row">
-        <a href="https://linkedin.com/in/vipul-madavi1509" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://github.com/VipulMadavi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="${escapeHtml(profile.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="${escapeHtml(profile.github)}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="${escapeHtml(profile.blog)}" target="_blank" rel="noopener noreferrer">Blog</a>
+        <a href="${escapeHtml(profile.resume)}" target="_blank" rel="noopener noreferrer">View résumé</a>
       </div>
     </div>
   `;
