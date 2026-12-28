@@ -4,16 +4,16 @@ import './terminal.css';
 export function mount(container) {
   container.innerHTML = `
     <div class="terminal-layout">
-      <div class="terminal-header">
-        <span class="term-title">cloud-shell ~ vipul -- -zsh</span>
-        <div class="window-controls">
-          <span class="dot red"></span>
-          <span class="dot yellow"></span>
-          <span class="dot green"></span>
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <span class="term-title">cloud-shell ~ vipul -- -zsh</span>
+          <div class="window-controls">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
         </div>
-      </div>
-      <div class="terminal-window" id="term-window">
-        <div class="output-log" id="output-log">
+        <div class="output-log" id="output-log" role="log">
           <div class="line">
             <span class="system-msg">
               Amazon CloudShell (Amazon Linux 2023) [CloudShell-2.0.1]<br>
@@ -42,36 +42,45 @@ export function mount(container) {
 
   const input = container.querySelector('#term-input');
   const log = container.querySelector('#output-log');
-  const windowScroll = container.querySelector('#term-window');
+  let stopEffect;
 
-  // Focus keeper
-  container.addEventListener('click', () => input.focus());
+  function stop() {
+    stopEffect?.();
+    stopEffect = undefined;
+  }
 
-  // Command Logic
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      const cmd = input.value.trim();
-      input.value = '';
-
-      // Echo command
-      addToLog(log, `➜  ~ ${cmd}`, 'cmd-echo');
-
-      // Process command
-      processCommand(cmd, log);
-
-      // Auto scroll
-      windowScroll.scrollTop = windowScroll.scrollHeight;
+  container.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      stop();
+      input.focus();
     }
   });
-
+  container.addEventListener('click', event => {
+    if (!event.target.closest('a, button') && !window.getSelection().toString()) input.focus();
+  });
+  input.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.isComposing) return;
+    stop();
+    const cmd = input.value.trim();
+    input.value = '';
+    appendLine(log, '➜  ~ ' + cmd, 'cmd-echo');
+    stopEffect = processCommand(cmd, log);
+  });
   input.focus();
 }
 
-function addToLog(container, text, className = '') {
-  const div = document.createElement('div');
-  div.className = `line ${className}`;
-  div.innerHTML = text; // Allow HTML output
-  container.appendChild(div);
+function appendLine(log, text, className = '', trusted = false) {
+  const line = document.createElement('div');
+  line.className = 'line ' + className;
+  if (trusted) line.innerHTML = text;
+  else line.textContent = text;
+  log.append(line);
+  log.scrollTop = log.scrollHeight;
+}
+
+// Only static, locally authored markup belongs here.
+function appendMarkup(log, html) {
+  appendLine(log, html, '', true);
 }
 
 function processCommand(cmd, container) {
@@ -80,7 +89,7 @@ function processCommand(cmd, container) {
 
   switch (command) {
     case 'help':
-      addToLog(container, `
+      appendMarkup(container, `
         <span class="help-text">Available Commands:</span><br>
         <span class="cmd-name">sys_info</span>   - Display system/user information<br>
         <span class="cmd-name">projects</span>   - List active projects<br>
@@ -93,27 +102,25 @@ function processCommand(cmd, container) {
       break;
 
     case 'hack':
-      runHackSequence(container);
-      break;
+      return runHackSequence(container);
 
     case 'matrix':
-      runMatrixEffect(container);
-      break;
+      return runMatrixEffect(container);
 
     case 'sys_info':
-      addToLog(container, fileSystem.sys_info);
+      appendMarkup(container, fileSystem.sys_info);
       break;
 
     case 'projects':
-      addToLog(container, fileSystem.projects);
+      appendMarkup(container, fileSystem.projects);
       break;
 
     case 'contact':
-      addToLog(container, fileSystem.contact);
+      appendMarkup(container, fileSystem.contact);
       break;
 
     case 'clear':
-      container.innerHTML = '';
+      container.replaceChildren();
       break;
 
     case 'gui':
@@ -124,7 +131,7 @@ function processCommand(cmd, container) {
       break;
 
     default:
-      addToLog(container, `<span class="error">zsh: command not found: ${command}</span>`);
+      appendLine(container, 'zsh: command not found: ' + command, 'error');
   }
 }
 
@@ -139,63 +146,54 @@ function runHackSequence(container) {
   ];
 
   let delay = 0;
-  lines.forEach((line, index) => {
+  const timers = lines.map(line => {
     delay += Math.random() * 800 + 400;
-    setTimeout(() => {
-      addToLog(container, `<span class="highlight">[+] ${line}</span>`);
-    }, delay);
+    return setTimeout(() => appendMarkup(container, '<span class="highlight">[+] ' + line + '</span>'), delay);
   });
+  return () => timers.forEach(clearTimeout);
 }
 
-function runMatrixEffect(container) {
-  // Clear container
-  container.innerHTML = '';
-  container.style.overflow = 'hidden';
-
-  // Create Canvas
-  const canvas = document.createElement('canvas');
-  canvas.width = container.clientWidth;
-  canvas.height = container.clientHeight;
-  canvas.style.position = 'absolute';
-  canvas.style.top = '0';
-  canvas.style.left = '0';
-  container.appendChild(canvas);
-
+function runMatrixEffect(log) {
+  const panel = document.createElement('div');
+  panel.className = 'matrix';
+  panel.innerHTML = '<canvas aria-hidden="true"></canvas><button>Exit Matrix (Esc)</button>';
+  log.hidden = true;
+  log.after(panel);
+  const canvas = panel.querySelector('canvas');
   const ctx = canvas.getContext('2d');
-  const letters = '010101010010101010101010101';
-  const fontSize = 14;
-  const columns = canvas.width / fontSize;
-  const drops = Array(Math.floor(columns)).fill(1);
+  let frame;
+  let drops;
+  const observer = new ResizeObserver(() => {
+    canvas.width = panel.clientWidth;
+    canvas.height = panel.clientHeight;
+    drops = Array(Math.ceil(canvas.width / 14)).fill(1);
+    cancelAnimationFrame(frame);
+    draw();
+  });
+  observer.observe(panel);
 
   function draw() {
     ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    ctx.fillStyle = '#0F0';
-    ctx.font = fontSize + 'px monospace';
-
-    for (let i = 0; i < drops.length; i++) {
-      const text = letters.charAt(Math.floor(Math.random() * letters.length));
-      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-        drops[i] = 0;
-      }
-      drops[i]++;
-    }
-    requestAnimationFrame(draw);
+    ctx.fillStyle = '#0f0';
+    ctx.font = '14px monospace';
+    drops.forEach((row, i) => {
+      ctx.fillText(Math.random() < .5 ? '0' : '1', i * 14, row * 14);
+      drops[i] = row * 14 > canvas.height && Math.random() > .975 ? 0 : row + 1;
+    });
+    frame = requestAnimationFrame(draw);
   }
 
-  draw();
-
-  // Exit instruction
-  const exitBtn = document.createElement('div');
-  exitBtn.innerHTML = "PRESS REFRESH TO EXIT MATRIX";
-  exitBtn.style.position = 'absolute';
-  exitBtn.style.bottom = '10px';
-  exitBtn.style.right = '10px';
-  exitBtn.style.color = '#fff';
-  exitBtn.style.background = '#000';
-  exitBtn.style.padding = '5px';
-  container.appendChild(exitBtn);
+  function exit() {
+    observer.disconnect();
+    cancelAnimationFrame(frame);
+    panel.remove();
+    log.hidden = false;
+    log.scrollTop = log.scrollHeight;
+  }
+  panel.querySelector('button').onclick = () => {
+    exit();
+    log.parentElement.querySelector('input').focus();
+  };
+  return exit;
 }

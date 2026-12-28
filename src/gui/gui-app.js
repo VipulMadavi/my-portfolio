@@ -1,3 +1,4 @@
+import '../gui.css';
 import { renderTicker } from './components/ticker.js';
 import { renderHero } from './components/hero.js';
 import { renderSkills } from './components/skills.js';
@@ -12,12 +13,12 @@ export function mount(container) {
       <nav class="glass-panel nav-bar" aria-label="Main navigation">
         <div class="container nav-content">
           <div class="nav-header">
-            <span class="logo">VM.cloud</span>
-            <button class="menu-toggle" aria-label="Toggle Menu">
-              <span>[ :: SYSTEM :: ]</span>
+            <a class="logo" href="#hero">VM.cloud</a>
+            <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">
+              <span>[ MENU ]</span>
             </button>
           </div>
-          <div class="nav-links">
+          <div class="nav-links" id="nav-links">
             <a href="#hero">Home</a>
             <a href="#skills">Skills</a>
             <a href="#qualifications">Profile</a>
@@ -52,49 +53,45 @@ export function mount(container) {
   renderContact(container.querySelector('#contact'));
   renderTicker(container.querySelector('#ticker-container'));
 
-  // Logic for Mobile Menu Toggle
-  const toggleBtn = container.querySelector('.menu-toggle');
-  const navLinks = container.querySelector('.nav-links');
+  const toggle = container.querySelector('.menu-toggle');
+  const links = container.querySelector('.nav-links');
+  function setMenu(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? '[ CLOSE ]' : '[ MENU ]';
+    links.classList.toggle('active', open);
+    links.scrollTop = 0;
+  }
 
-  toggleBtn.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    // Change button text based on state
-    const span = toggleBtn.querySelector('span');
-    if (navLinks.classList.contains('active')) {
-      span.textContent = '[ :: CLOSE :: ]';
-      span.style.color = 'var(--text-primary)';
-    } else {
-      span.textContent = '[ :: SYSTEM :: ]';
-      span.style.color = 'var(--accent-primary)';
+  toggle.addEventListener('click', () => setMenu(!links.classList.contains('active')));
+  container.querySelector('nav').addEventListener('click', event => {
+    if (event.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && links.classList.contains('active')) {
+      setMenu(false);
+      toggle.focus();
     }
   });
+  matchMedia('(max-width: 960px)').addEventListener('change', () => setMenu(false));
 
-  // Close menu when a link is clicked
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('active');
-      const span = toggleBtn.querySelector('span');
-      span.textContent = '[ :: SYSTEM :: ]';
-      span.style.color = 'var(--accent-primary)';
-    });
-  });
-
-  // Add scroll padding for fixed nav
-  document.documentElement.style.scrollPaddingTop = '80px';
-
-  // IntersectionObserver for aria-current on nav links
-  const sections = container.querySelectorAll('main section[id]');
-  const navAnchors = container.querySelectorAll('.nav-links a[href^="#"]');
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        navAnchors.forEach(a => a.removeAttribute('aria-current'));
-        const active = container.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
-        if (active) active.setAttribute('aria-current', 'page');
-      }
-    });
-  }, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
-
-  sections.forEach(section => observer.observe(section));
+  const sections = [...container.querySelectorAll('main section')];
+  const anchors = links.querySelectorAll('a[href^="#"]');
+  let active;
+  function updateCurrent() {
+    const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 48;
+    const current = bottom ? sections.at(-1) :
+      sections.findLast(section => section.getBoundingClientRect().top <= 90) || sections[0];
+    if (active === current) return;
+    active = current;
+    for (const anchor of anchors) {
+      if (anchor.hash === '#' + current.id) anchor.setAttribute('aria-current', 'location');
+      else anchor.removeAttribute('aria-current');
+    }
+  }
+  window.addEventListener('scroll', updateCurrent, { passive: true });
+  window.addEventListener('resize', updateCurrent);
+  new ResizeObserver(updateCurrent).observe(container);
+  const target = sections.find(section => '#' + section.id === location.hash);
+  target?.scrollIntoView({ behavior: 'instant' });
+  updateCurrent();
 }

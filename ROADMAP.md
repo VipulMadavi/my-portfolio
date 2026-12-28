@@ -1,5 +1,57 @@
 # Portfolio Roadmap
 
+## December 2026 refresh
+
+### Phase 1 — local verification, 2026-12-29
+
+- [x] Patch the four flagged packages within the current dependency ranges. Production build passed and npm audit reported zero findings.
+- [x] Remove the timed loader, split GUI CSS from the shell and restore section spacing.
+- [x] Fix menu wrapping, landscape scrolling, Escape handling and active Contact tracking.
+- [x] Place the shell header inside the window, wrap output, scroll new results into view and render typed commands as text. Cancel effects on Escape or a new command.
+- [x] Test the production build locally in Edge at 320×568, 375×667, 667×375, 820×1180, 961×768 and 1280×800.
+
+Phase 2 decisions — include internship and full-time opportunities, temporarily omit Edunet, and keep the Cyber-Cloud visual direction. No publication in Phase 1.
+
+This order supersedes the June priorities below. Keep vanilla JS, Vite, GitHub Pages and both modes. Give visitors direct access to the work.
+
+### 1. Align the profile and résumé
+
+- [x] Confirm profile direction — Python development, backend engineering and AWS cloud security. Final-year B.E. Computer Science, expected August 2027, **9.1/10 CGPA**.
+- [ ] Update both modes with the confirmed details. Prioritize Python, AWS, SQL, Flask, Docker and Linux, with React and TypeScript on relevant projects.
+- [ ] Apply the confirmed availability to both modes and omit Edunet until its dates are confirmed.
+- [ ] Use one shared data module for both modes. Store profile, experience, education, credentials, projects and links as data. Keep rendering separate. Compare against the PDF before each release.
+- [ ] Replace third-year copy, generic title, rotating roles and stale availability messages across hero, contact, ticker, metadata and shell. Lead with Python, AWS security and backend work. Use “B.E. Computer Science, Class of 2027” and “View résumé”.
+- [ ] Add QSkill Python Developer Intern (Jan–Feb 2026). Show the Flask sentiment app and house-price model on 1,460+ records. Move **Smart India Hackathon 2025 — Top 5 National Finalist** to achievements.
+- [ ] Link [Google Cybersecurity Professional Certificate](https://www.coursera.org/account/accomplishments/specialization/N2W4XDKAPKSV) (August 2024) and [IBM Cybersecurity Fundamentals](https://www.credly.com/badges/19abfaf3-5d42-4331-95c1-ddc960059416) (February 2025). Retrieve the public badge URL for Cisco Introduction to Cybersecurity (July 2025) before linking it.
+
+### 2. Put work first
+
+Use this page order — introduction, featured projects, experience, skills, education and credentials, contact. Keep the navy and cyan theme. Use plain section titles and remove the simulated recruiter warnings. Replace skill percentages with tools linked to work that demonstrates them.
+
+- [ ] [IAM-Hunter](https://github.com/VipulMadavi/IAM-Hunter) — show a sanitized sample finding, risk score and suggested action.
+- [ ] [S3 Sentinel](https://github.com/VipulMadavi/S3-Sentinel) — show a sample bucket report. Correct the GitHub About text before featuring it.
+- [ ] [SignalPath](https://github.com/VipulMadavi/signal-path) — show how ranking and caching work. Include the [demo](https://signalpath-ai.vercel.app/).
+- [ ] [MineControl](https://github.com/VipulMadavi/MineControl) — show EC2 server management through screenshots or a short walkthrough. The hosted app requires login.
+- [ ] Include [MarkRender](https://github.com/VipulMadavi/MarkRender), [SmartClaimr](https://github.com/VipulMadavi/SmartClaimr) and [AEStego](https://github.com/VipulMadavi/AEStego) under additional projects to cover the remaining work listed on Wellfound.
+- [ ] For each, explain the problem, personal contribution, one engineering decision and a verifiable result. Add source links in both modes. Keep older work in a compact list, including [Library Analytics](https://github.com/VipulMadavi/Library-Analytics-DAVIS) and [Solar-Scheduler](https://github.com/VipulMadavi/Solar-Scheduler), which now have public repos.
+
+### 3. Make both modes reliable
+
+- [x] Start loading the chosen view immediately and offer retry and résumé links on module failure.
+- [ ] Provide static profile, résumé and contact links when JS is disabled. Keep any BIOS experience opt-in.
+- [x] Fix terminal input rendering in both echo and unknown commands with textContent. Scroll the output log, put the header inside the window, support small screens and let Escape or clear cancel effects and restore the log layout.
+- [ ] Add a visible Terminal link, preserve both existing query URLs, add history and résumé access. Generate banner and help from the same command list. Align README examples.
+- [x] Expose menu state with aria-expanded and support Escape and focus return.
+- [ ] Finish reduced motion support in JS and CSS and remove clickable styling from inert elements.
+
+### 4. Release checks
+
+- [ ] Update flagged dev dependencies and lockfile, rerun npm audit and build from a clean install. Add automated checks for both modes, links and shared content before automating Pages deployment.
+- [ ] Add a dedicated 1200×630 social image with an absolute URL and canonical URL. Correct README license badge to match LICENSE and remove the unsupported sub-second claim.
+- [ ] Test narrow phones, short screens, keyboard-only use, reduced motion, long terminal output and direct section links. Check Lighthouse, PDF, social preview and deployment under /my-portfolio/.
+
+Defer extra scroll effects, the blog feed, contact form and PWA until these checks pass.
+
 ## Current State (V1 — Live)
 - ✅ GUI mode: Hero + Skills + Qualifications + Projects + Contact
 - ✅ Terminal mode: `sys_info`, `projects`, `contact`, `hack`, `matrix`
@@ -34,8 +86,8 @@
 |---|------|--------|--------|
 | 7 | Add GitHub links to project cards (biggest trust gap) | 15 min | ✅ |
 | 8 | Add "Terminal Mode" button in GUI hero/nav (replace `?mode=shell` hack) | 10 min | 🔲 |
-| 9 | Swap default Vite favicon for personal logo/initials | 10 min | 🔲 |
-| 10 | Add `target="_blank"` to terminal contact links | 2 min | 🔲 |
+| 9 | Swap default Vite favicon for personal logo/initials | 10 min | ✅ |
+| 10 | Add `target="_blank"` to terminal contact links | 2 min | ✅ |
 | 11 | Create or remove `og-image.png` (referenced but missing from `/public`) | 10 min | ✅ |
 | 12 | Preload hero font (Space Grotesk 700) — `<link rel="preload">` for LCP | 1 min | 🔲 |
 | 13 | Command history in CLI (↑↓ arrow navigation) | 30 min | 🔲 |
@@ -49,7 +101,7 @@
 | # | Task | Approach | Status |
 |---|------|----------|--------|
 | 14 | Section reveal on scroll | CSS `animation-timeline: view()` + IntersectionObserver fallback | 🔲 |
-| 15 | Skills progress bars animate on scroll-in (not page load) | IntersectionObserver triggers `.visible` class | 🔲 |
+| 15 | Skills progress bars animate on scroll-in (not page load) | IntersectionObserver sets widths | ✅ |
 | 16 | Staggered project card entrance (50ms apart) | IntersectionObserver + `transition-delay` per card | 🔲 |
 | 17 | Smooth `#app` fade-in after loader completes | `opacity: 0→1` transition on mount | 🔲 |
 
@@ -73,7 +125,7 @@ Fallback: IntersectionObserver + `.visible` class (~15 lines JS).
 
 | # | Task | Status |
 |---|------|--------|
-| 18 | Active nav link highlight (scroll-tracked via IntersectionObserver) | 🔲 |
+| 18 | Active nav link highlight (scroll-tracked via IntersectionObserver) | ✅ |
 | 19 | Back-to-top button (appears after 500px scroll) | 🔲 |
 | 20 | Persist GUI/Terminal preference in `localStorage` | 🔲 |
 
@@ -196,7 +248,7 @@ Fallback: IntersectionObserver + `.visible` class (~15 lines JS).
 ## Architecture Notes
 
 ```
-index.html → main.js → loader.js → [GUI | Terminal] (dynamic import)
+index.html → main.js → [GUI | Terminal] (dynamic import)
                                   → network-graph.js (background)
 ```
 
@@ -208,12 +260,12 @@ index.html → main.js → loader.js → [GUI | Terminal] (dynamic import)
 
 ---
 
-## Priority Execution Order
+## June 2026 priority order (historical)
 
 ### Immediate (this week)
 1. ✅ Skip-to-content link (accessibility)
 2. ✅ GitHub links on project cards (trust signal)
-3. ✅ Terminal Mode button in GUI (discoverability) — deferred
+3. 🔲 Terminal Mode button in GUI (discoverability) — deferred
 4. ✅ Fix deprecated `clip` → `clip-path`
 5. ✅ OG image: create or remove broken reference
 
