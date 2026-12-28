@@ -2,6 +2,12 @@
 
 ## December 2026 refresh
 
+### Phase 3 — visual redesign and project showcase
+
+- [x] Add expandable case studies with the problem, design decision, result and primary documentation for each featured project.
+- [x] Capture the public SignalPath dashboard and MineControl sign-in page. Illustrate the IAM analysis workflow and an example S3 finding.
+- [x] Respect the reduced-motion preference and pause the background animation when the tab is hidden.
+
 ### Phase 2 — shared profile, 2026-12-29
 
 Both views and build-time metadata use src/data/portfolio.js. The four featured projects lead six additional projects. Google and IBM link to credentials. Cisco stays text-only pending a verified badge URL. Project screenshots and detailed case studies remain open.

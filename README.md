@@ -27,16 +27,13 @@
 - **🎭 Dual-Mode Interface**: Switch between a sleek "Cloud Horizon" GUI and a "Cloud Shell" Developer Terminal.
 - **🛰️ Interactive Network Background**: Powered by Canvas API for a dynamic, neural-link aesthetic.
 - **⚡ Ultra-Lightweight**: Built with Vanilla JS & Vite with no runtime dependencies.
-- **📟 Hidden Terminal**: A professional CLI environment for power users.
+- **Project case studies** explain design decisions with architecture diagrams, sample findings, demo screenshots and links to the project documentation.
 
 ---
 
-## 📟 Accessing the Hidden Terminal Mode
+## Accessing Terminal Mode
 
-The portfolio features a hidden "Developer Shell" mode. You can access it in the following way:
-
-  **URL Entry**: Append `?dev=true` or `?mode=shell` to the website URL.
-    *   Example: `https://vipulmadavi.github.io/my-portfolio/?dev=true`
+Open Terminal from the homepage or append `?mode=shell` or `?dev=true` to the website URL.
 
 ### ⌨️ Terminal Commands
 Once inside the shell, try these commands:

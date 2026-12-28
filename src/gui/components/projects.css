@@ -1,5 +1,7 @@
 .projects-grid > .showcase-card { padding: 0; align-self: start; }
 .showcase-card .card-content { padding: clamp(1rem, 3vw, 2rem); }
+.preview-link { display: block; cursor: zoom-in; }
+.preview-link:focus-visible { outline-offset: -3px; }
 .project-screenshot, .project-workflow {
     display: block;
     width: 100%;

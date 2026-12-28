@@ -36,6 +36,10 @@ export class NetworkGraph {
     }
 
     resize() {
+        for (const node of this.nodes) {
+            node.x *= window.innerWidth / this.width;
+            node.y *= window.innerHeight / this.height;
+        }
         this.width = window.innerWidth;
         this.height = window.innerHeight;
         this.canvas.width = this.width;

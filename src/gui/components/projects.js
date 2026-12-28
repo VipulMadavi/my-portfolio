@@ -42,7 +42,9 @@ function renderTags(tags = []) {
 }
 
 function projectPreview(preview) {
-  if (preview.image) return `<img class="project-screenshot" src="${escapeHtml(preview.image)}" alt="${escapeHtml(preview.label)}" width="1100" height="650" loading="lazy" decoding="async">`;
+  if (preview.image) return `<a class="preview-link" href="${escapeHtml(preview.image)}" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: ${escapeHtml(preview.label)}">
+    <img class="project-screenshot" src="${escapeHtml(preview.image)}" alt="${escapeHtml(preview.label)}" width="1100" height="650" loading="lazy" decoding="async">
+  </a>`;
   if (preview.finding) return `<figure class="project-workflow finding-preview">
     <figcaption>${escapeHtml(preview.label)}</figcaption>
     <div><code>${escapeHtml(preview.resource)}</code><strong>${escapeHtml(preview.finding)}</strong>
