@@ -1,6 +1,6 @@
 # Portfolio collaboration
 
-Read the December refresh in ROADMAP.md and the current task before editing. Newer user decisions take precedence. Keep the two views in vanilla JS, native CSS and Vite. Serve assets relative to the GitHub Pages subdirectory. Preserve the navy and cyan theme, Space Grotesk, IBM Plex Sans and JetBrains Mono.
+Read the current task before editing. Consult the local roadmap in docs/ if available and relevant. Newer user decisions take precedence. Keep the two views in vanilla JS, native CSS and Vite. Serve assets relative to the GitHub Pages subdirectory. Preserve the navy and cyan theme, Space Grotesk, IBM Plex Sans and JetBrains Mono.
 
 ## Portable skills
 
