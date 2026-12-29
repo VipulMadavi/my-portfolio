@@ -192,5 +192,4 @@ export function renderHero(element) {
   }
 
   syncFromHash();
-  window.addEventListener('hashchange', syncFromHash);
 }

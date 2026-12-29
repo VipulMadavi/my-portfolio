@@ -2,6 +2,13 @@
 
 ## December 2026 refresh
 
+### Phases 4–6 — local release preparation
+
+- [x] Add terminal history, Tab completion, profile commands and résumé access.
+- [x] Improve GUI focus, mobile navigation, deep links and reduced motion.
+- [x] Add checks in GitHub Actions, canonical metadata, a social preview image and sitemap.
+- [ ] Publish and verify GitHub Pages and social previews.
+
 ### Phase 3 — visual redesign and project showcase
 
 - [x] Integrate the keyboard-accessible project explorer, direct project links and visible shell navigation. Verify the combined production build at seven viewport sizes from 320px to 1280px.
