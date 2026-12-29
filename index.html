@@ -8,19 +8,24 @@
 
   <!-- SEO Meta Tags -->
   <meta name="description" content="{{description}}" />
+  <link rel="canonical" href="https://vipulmadavi.github.io/my-portfolio/" />
   <meta name="theme-color" content="#0f172a" />
 
   <!-- Open Graph -->
   <meta property="og:title" content="{{title}}" />
   <meta property="og:description" content="{{description}}" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="./favicon.svg" />
+  <meta property="og:url" content="https://vipulmadavi.github.io/my-portfolio/" />
+  <meta property="og:image" content="https://vipulmadavi.github.io/my-portfolio/social-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Vipul Madavi, Python Developer in backend engineering and AWS cloud security" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{{title}}" />
   <meta name="twitter:description" content="{{description}}" />
-  <meta name="twitter:image" content="./favicon.svg" />
+  <meta name="twitter:image" content="https://vipulmadavi.github.io/my-portfolio/social-card.png" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -32,7 +37,7 @@
 </head>
 
 <body>
-  <canvas id="bg-canvas"></canvas>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
   <div id="app">
     <main class="container">
       <h1>{{name}}</h1>

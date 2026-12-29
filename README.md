@@ -50,7 +50,7 @@ Once inside the shell, try these commands:
 
 - **Frontend**: HTML5, CSS3 (Custom "Cyber-Cloud" Theme), Vanilla JavaScript
 - **Tooling**: Vite, GitHub Pages
-- **Visuals**: Canvas API, network graph and glitch animation
+- **Visuals**: Canvas network and interactive project explorer
 
 ## 🚀 Getting Started
 
@@ -74,6 +74,10 @@ To run this project locally:
 Edit [the shared portfolio data](src/data/portfolio.js) for both views. Vite uses the same data for the page title, social descriptions and HTML fallback. Keep résumé links relative to the project and replace [the PDF](public/resume.pdf) when the résumé changes.
 
 Run `node --test` and `npm run build`. Check the homepage, `?mode=shell` and the résumé link in the production preview. Confirm the same graduation date, availability, project links and credentials appear in both views.
+
+## Release checks
+
+GitHub Actions runs the tests and build on Node 24. For a local release check, run `npm ci`, `node --test`, and `npm run build`. Serve the production build under the `/my-portfolio/` path to check both views and project deep links. Verify the social image and sitemap URLs after publishing to GitHub Pages.
 
 ## 📂 Project Structure
 
