@@ -19,7 +19,7 @@
 
 ### Phase 2 — shared profile, 2026-12-29
 
-Both views and build-time metadata use src/data/portfolio.js. The four featured projects lead six additional projects. Google and IBM link to credentials. Cisco stays text-only pending a verified badge URL. Project screenshots and detailed case studies remain open.
+Both views and build-time metadata use src/data/portfolio.js. The four featured projects lead six additional projects. Google and IBM link to credentials. Cisco stays text-only pending a verified badge URL. Phase 3 added project visuals and case studies.
 
 ### Phase 1.5 — collaboration setup, 2026-12-29
 
@@ -117,7 +117,7 @@ Defer extra scroll effects, the blog feed, contact form and PWA until these chec
 | 10 | Add `target="_blank"` to terminal contact links | 2 min | ✅ |
 | 11 | Create or remove `og-image.png` (referenced but missing from `/public`) | 10 min | ✅ |
 | 12 | Preload hero font (Space Grotesk 700) — `<link rel="preload">` for LCP | 1 min | 🔲 |
-| 13 | Command history in CLI (↑↓ arrow navigation) | 30 min | 🔲 |
+| 13 | Command history in CLI (↑↓ arrow navigation) | 30 min | ✅ |
 
 ---
 
