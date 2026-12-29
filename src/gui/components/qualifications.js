@@ -23,7 +23,7 @@ function renderExperienceItem(item) {
 function renderCredentialCard(cred) {
   const icon = cred.url ? BADGE_ICON : DOC_ICON;
   const linkHtml = cred.url
-    ? `<a href="${escapeHtml(cred.url)}" target="_blank" rel="noopener noreferrer" class="cert-link">View credential ↗</a>`
+    ? `<a href="${escapeHtml(cred.url)}" target="_blank" rel="noopener noreferrer" class="cert-link">View credential<span class="sr-project-title"> for ${escapeHtml(cred.name)}</span> <span aria-hidden="true">↗</span></a>`
     : '';
 
   return `
@@ -42,14 +42,14 @@ function renderCredentialCard(cred) {
 export function renderQualifications(element) {
   element.innerHTML = `
     <div class="section-container">
-      <div class="section-header">
+      <div id="experience" class="section-header" tabindex="-1">
         <h2>Experience</h2>
       </div>
       <div class="timeline-container">
         ${experience.map(renderExperienceItem).join('')}
       </div>
 
-      <div class="section-header mt-large">
+      <div id="achievements" class="section-header mt-large" tabindex="-1">
         <h2>Achievements</h2>
       </div>
       <div class="glass-panel achievement-card">
@@ -57,7 +57,7 @@ export function renderQualifications(element) {
         <p class="achievement-text">${escapeHtml(achievement)}</p>
       </div>
 
-      <div class="section-header mt-large">
+      <div id="education" class="section-header mt-large" tabindex="-1">
         <h2>Education</h2>
       </div>
       <div class="education-grid">
@@ -71,7 +71,7 @@ export function renderQualifications(element) {
         </div>
       </div>
 
-      <div class="section-header mt-large">
+      <div id="credentials" class="section-header mt-large" tabindex="-1">
         <h2>Credentials</h2>
       </div>
       <div class="cert-grid">

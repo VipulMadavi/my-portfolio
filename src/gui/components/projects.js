@@ -21,7 +21,7 @@ function renderProjectLinks(project) {
     const demoLabel = project.loginRequired ? `Live demo for ${title} (login required)` : `Live demo for ${title}`;
     links.push(`
       <a href="${escapeHtml(project.demo)}" target="_blank" rel="noopener noreferrer" class="project-link project-link-demo" aria-label="${demoLabel}">
-        <span>Live Demo ↗</span>
+        <span>Live Demo <span aria-hidden="true">↗</span></span>
       </a>
     `);
   }
@@ -56,7 +56,7 @@ function projectPreview(preview) {
 function renderFeaturedCard(project) {
   const { preview, study } = project;
   return `
-    <article id="project-${escapeHtml(project.repo.toLowerCase())}" class="glass-panel project-card showcase-card">
+    <article id="project-${escapeHtml(project.repo.toLowerCase())}" class="glass-panel project-card showcase-card" tabindex="-1">
       ${projectPreview(preview)}
       <div class="card-content">
         <h3>${escapeHtml(project.title)}</h3>
@@ -68,7 +68,7 @@ function renderFeaturedCard(project) {
           <dl>${[['Problem', study.problem], ['Design decision', study.decision], ['Result', study.result]].map(([label, value]) =>
             `<dt>${label}</dt><dd>${escapeHtml(value)}</dd>`).join('')}</dl>
           ${study.example ? `<p class="sample-note"><strong>Illustrative finding</strong> ${escapeHtml(study.example)}</p>` : ''}
-          <a href="${escapeHtml(project.github + '/' + study.evidence)}" target="_blank" rel="noopener noreferrer">Project documentation ↗</a>
+          <a href="${escapeHtml(project.github + '/' + study.evidence)}" target="_blank" rel="noopener noreferrer">Project documentation<span class="sr-project-title"> for ${escapeHtml(project.title)}</span> <span aria-hidden="true">↗</span></a>
         </details>
       </div>
     </article>
@@ -77,7 +77,7 @@ function renderFeaturedCard(project) {
 
 function renderAdditionalCard(project) {
   return `
-    <article class="glass-panel compact-project-card">
+    <article id="project-${escapeHtml(project.repo.toLowerCase())}" class="glass-panel compact-project-card" tabindex="-1">
       <div class="card-content">
         <h4>${escapeHtml(project.title)}</h4>
         <p>${escapeHtml(project.description)}</p>

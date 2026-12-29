@@ -5,7 +5,7 @@ function renderProjectPanel(project) {
   const title = escapeHtml(project.title);
 
   const demoLink = project.demo
-    ? `<a href="${escapeHtml(project.demo)}" target="_blank" rel="noopener noreferrer" class="explorer-link explorer-link-demo" aria-label="Live demo for ${title}${project.loginRequired ? ' (login required)' : ''}">Demo${project.loginRequired ? ' (login required)' : ''} ↗</a>`
+    ? `<a href="${escapeHtml(project.demo)}" target="_blank" rel="noopener noreferrer" class="explorer-link explorer-link-demo" aria-label="Live demo for ${title}${project.loginRequired ? ' (login required)' : ''}">Demo${project.loginRequired ? ' (login required)' : ''} <span aria-hidden="true">↗</span></a>`
     : '';
 
   const tagsHtml = (project.tags || [])
@@ -25,10 +25,10 @@ function renderProjectPanel(project) {
       </ul>
       <div class="explorer-panel-actions">
         <a href="${escapeHtml(project.github)}" target="_blank" rel="noopener noreferrer" class="explorer-link" aria-label="Source code for ${title}">
-          Source ↗
+          Source <span aria-hidden="true">↗</span>
         </a>
         ${demoLink}
-        <a href="#project-${escapeHtml(project.repo.toLowerCase())}" class="explorer-jump-link">View project ↓</a>
+        <a href="#project-${escapeHtml(project.repo.toLowerCase())}" class="explorer-jump-link" aria-label="View project details for ${title}">View project <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   `;
@@ -82,6 +82,7 @@ export function renderHero(element) {
             role="tabpanel"
             id="explorer-panel"
             aria-labelledby="explorer-tab-0"
+            tabindex="0"
           >
             ${renderProjectPanel(featured[0])}
           </div>
@@ -183,4 +184,13 @@ export function renderHero(element) {
     event.preventDefault();
     selectProject(targetIndex, true);
   });
+
+  function syncFromHash() {
+    const hash = location.hash.toLowerCase();
+    const index = featured.findIndex(project => `#project-${project.repo.toLowerCase()}` === hash);
+    if (index !== -1) selectProject(index, false);
+  }
+
+  syncFromHash();
+  window.addEventListener('hashchange', syncFromHash);
 }
