@@ -20,12 +20,26 @@ export class NetworkGraph {
 
     init() {
         this.resize();
-        window.addEventListener('resize', () => this.resize());
+        this.motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const refresh = () => {
+            cancelAnimationFrame(this.frame);
+            if (!document.hidden) this.draw();
+        };
+        window.addEventListener('resize', () => {
+            this.resize();
+            refresh();
+        });
+        this.motion.addEventListener('change', refresh);
+        document.addEventListener('visibilitychange', refresh);
         this.createNodes();
-        this.animate();
+        refresh();
     }
 
     resize() {
+        for (const node of this.nodes) {
+            node.x *= window.innerWidth / this.width;
+            node.y *= window.innerHeight / this.height;
+        }
         this.width = window.innerWidth;
         this.height = window.innerHeight;
         this.canvas.width = this.width;
@@ -82,11 +96,7 @@ export class NetworkGraph {
             if (node.y < 0 || node.y > this.height) node.vy *= -1;
         }
 
-        requestAnimationFrame(() => this.draw());
-    }
-
-    animate() {
-        this.draw();
+        if (!this.motion.matches) this.frame = requestAnimationFrame(() => this.draw());
     }
 }
 
