@@ -16,7 +16,7 @@ import {
   renderHelp,
 } from '../src/terminal/commands.js';
 import { fileSystem } from '../src/terminal/filesystem.js';
-import { createHistory, completeInput } from '../src/terminal/input.js';
+import { createHistory, completeInput, resolveTabCompletion } from '../src/terminal/input.js';
 import { escapeHtml } from '../src/escape.js';
 
 function mockContext() {
@@ -202,4 +202,55 @@ test('tab completion resolves canonical commands and aliases', () => {
 
   assert.deepEqual(completeInput('zzz', commands), { input: 'zzz', matches: [] });
   assert.deepEqual(completeInput('help x', commands), { input: 'help x', matches: [] });
+});
+
+test('seeded history entries are trimmed and blanks dropped', () => {
+  const history = createHistory(['  help  ', '', '   ', 42, null, 'projects']);
+  assert.equal(history.size, 2);
+  assert.equal(history.previous(), 'projects');
+  assert.equal(history.previous(), 'help');
+  assert.equal(history.next(), 'projects');
+  assert.equal(history.next(), '');
+  assert.equal(createHistory().size, 0);
+});
+
+test('tab completion lets native Tab proceed when nothing changes or options were shown', () => {
+  const unknown = resolveTabCompletion('zzz', commands, undefined);
+  assert.equal(unknown.allowNative, true);
+  assert.equal(unknown.showMatches, false);
+  assert.equal(unknown.changed, false);
+
+  const single = resolveTabCompletion('sys_', commands, undefined);
+  assert.equal(single.allowNative, false);
+  assert.equal(single.changed, true);
+  assert.equal(single.showMatches, false);
+  assert.equal(single.input, 'sys_info ');
+
+  const ambiguous = resolveTabCompletion('c', commands, undefined);
+  assert.equal(ambiguous.allowNative, false);
+  assert.equal(ambiguous.showMatches, true);
+  assert.equal(ambiguous.changed, false);
+  assert.ok(ambiguous.matches.length > 1);
+
+  const repeat = resolveTabCompletion('c', commands, 'c');
+  assert.equal(repeat.allowNative, true);
+  assert.equal(repeat.showMatches, false);
+  assert.equal(repeat.changed, false);
+
+  const extendedCommands = [{ name: 'status' }, { name: 'stats' }];
+  const extended = resolveTabCompletion('st', extendedCommands, undefined);
+  assert.equal(extended.input, 'stat');
+  assert.equal(extended.changed, true);
+  assert.equal(extended.showMatches, true);
+  assert.equal(extended.allowNative, false);
+
+  const extendedRepeat = resolveTabCompletion('stat', extendedCommands, 'stat');
+  assert.equal(extendedRepeat.allowNative, true);
+  assert.equal(extendedRepeat.showMatches, false);
+
+  const editedCommands = [{ name: 'contact' }, { name: 'config' }];
+  const edited = resolveTabCompletion('co', editedCommands, 'c');
+  assert.equal(edited.showMatches, true);
+  assert.equal(edited.allowNative, false);
+  assert.ok(edited.matches.length > 1);
 });

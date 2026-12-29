@@ -76,6 +76,11 @@
     text-shadow: none;
 }
 
+.gui-return:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
 .window-controls {
     display: flex;
     gap: 8px;
@@ -107,6 +112,17 @@
     overflow-y: auto;
     color: #e2e8f0;
     font-size: 0.95rem;
+}
+
+.output-log:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: -2px;
+}
+
+.output-log a:focus-visible,
+.matrix button:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
 }
 
 .line {

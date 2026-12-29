@@ -1,5 +1,5 @@
 import { commands, executeCommand, renderBanner } from './commands.js';
-import { createHistory, completeInput } from './input.js';
+import { createHistory, resolveTabCompletion } from './input.js';
 import './terminal.css';
 
 export function mount(container) {
@@ -17,7 +17,7 @@ export function mount(container) {
             </div>
           </div>
         </div>
-        <div class="output-log" id="output-log" role="log">
+        <div class="output-log" id="output-log" role="log" aria-label="Terminal output" tabindex="0">
           <div class="line">${renderBanner()}</div>
         </div>
         <div class="input-line">
@@ -33,6 +33,7 @@ export function mount(container) {
   const history = createHistory();
   let stopEffect;
   let exited = false;
+  let completionShownFor;
 
   function stop() {
     stopEffect?.();
@@ -79,14 +80,21 @@ export function mount(container) {
     },
   };
 
-  container.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      stop();
+  container.addEventListener('click', event => {
+    if (!event.target.closest('a, button') && !window.getSelection().toString()) focusInput();
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || exited) return;
+    stop();
+    const active = document.activeElement;
+    if (!active || active === document.body || active === document.documentElement || active === input) {
       focusInput();
     }
   });
-  container.addEventListener('click', event => {
-    if (!event.target.closest('a, button') && !window.getSelection().toString()) focusInput();
+
+  input.addEventListener('input', () => {
+    completionShownFor = undefined;
   });
 
   input.addEventListener('keydown', event => {
@@ -98,25 +106,26 @@ export function mount(container) {
       if (value === null) return;
       event.preventDefault();
       input.value = value;
+      completionShownFor = undefined;
       moveCaretToEnd(input);
       return;
     }
 
     if (event.key === 'Tab') {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const result = resolveTabCompletion(input.value, commands, completionShownFor);
+      if (result.allowNative) return;
       event.preventDefault();
-      const result = completeInput(input.value, commands);
-      if (!result.matches.length) return;
-      if (result.matches.length === 1) {
-        input.value = result.input;
-        moveCaretToEnd(input);
-        return;
-      }
-      if (result.input !== input.value) {
+      if (result.changed) {
         input.value = result.input;
         moveCaretToEnd(input);
       }
-      appendLine(log, result.matches.join('   '), 'completion');
+      if (result.showMatches) {
+        appendLine(log, result.matches.join('   '), 'completion');
+        completionShownFor = input.value;
+      } else {
+        completionShownFor = undefined;
+      }
       return;
     }
 
@@ -126,6 +135,7 @@ export function mount(container) {
     input.value = '';
     history.add(cmd);
     history.reset();
+    completionShownFor = undefined;
     appendLine(log, '➜  ~ ' + cmd, 'cmd-echo');
     stopEffect = executeCommand(cmd, context);
   });

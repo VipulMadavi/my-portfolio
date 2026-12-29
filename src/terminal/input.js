@@ -1,5 +1,7 @@
 export function createHistory(initial = []) {
-  const entries = initial.filter(value => typeof value === 'string' && value.trim());
+  const entries = (Array.isArray(initial) ? initial : [])
+    .map(value => typeof value === 'string' ? value.trim() : '')
+    .filter(Boolean);
   let index = entries.length;
   let draft = '';
 
@@ -69,5 +71,25 @@ export function completeInput(value, commands) {
   return {
     input: prefix.length > rawToken.length ? leading + prefix : input,
     matches,
+  };
+}
+
+export function resolveTabCompletion(value, commands, shownFor) {
+  const result = completeInput(value, commands);
+  if (!result.matches.length) {
+    return { ...result, changed: false, showMatches: false, allowNative: true };
+  }
+  if (result.matches.length === 1) {
+    const changed = result.input !== value;
+    return { ...result, changed, showMatches: false, allowNative: !changed };
+  }
+  if (shownFor === value) {
+    return { ...result, changed: false, showMatches: false, allowNative: true };
+  }
+  return {
+    ...result,
+    changed: result.input !== value,
+    showMatches: true,
+    allowNative: false,
   };
 }
