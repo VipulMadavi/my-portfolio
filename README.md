@@ -8,9 +8,9 @@
 [![Cloud Security](https://img.shields.io/badge/Focus-Cloud%20Security-blueviolet?style=for-the-badge)](https://github.com/VipulMadavi)
 [![License: Proprietary](https://img.shields.io/badge/License-Proprietary-blue?style=for-the-badge)](LICENSE)
 
-**"Where Cloud Infrastructure meets Terminal Precision."**
+A portfolio of my work in Python, backend engineering, and AWS cloud security.
 
-[Live Website](https://vipulmadavi.github.io/my-portfolio/) • [Report Bug](https://github.com/VipulMadavi/my-portfolio/issues)
+[Live Website](https://vipulmadavi.github.io/my-portfolio/) • [Terminal](https://vipulmadavi.github.io/my-portfolio/?mode=shell) • [Résumé](https://vipulmadavi.github.io/my-portfolio/resume.pdf)
 
 ### 📲 Connect With Me
 
@@ -20,16 +20,27 @@
 
 </div>
 
+![Portfolio homepage with the featured project explorer](media/portfolio.jpg)
+
 ---
 
 ## ✨ Unique Features
 
 - **🎭 Dual-Mode Interface**: Switch between a sleek "Cloud Horizon" GUI and a "Cloud Shell" Developer Terminal.
-- **🛰️ Interactive Network Background**: Powered by Canvas API for a dynamic, neural-link aesthetic.
+- **🛰️ Project Explorer**: Browse featured work from the homepage and jump to its case study.
 - **⚡ Ultra-Lightweight**: Built with Vanilla JS & Vite with no runtime dependencies.
 - **Project case studies** explain design decisions with architecture diagrams, sample findings, demo screenshots and links to the project documentation.
 
 ---
+
+## Featured Projects
+
+- **IAM-Hunter** audits AWS IAM permissions and ranks findings by severity.
+- **S3 Sentinel** checks S3 bucket policies, encryption, and versioning, then explains how to address findings.
+- **MineControl** manages a Minecraft server on EC2 from a private web dashboard. The demo requires sign-in.
+- **SignalPath** is an unfinished venture research prototype. It ranks fictional startups with fixed scoring weights and offers separate AI website enrichment.
+
+[Explore the case studies](https://vipulmadavi.github.io/my-portfolio/#projects)
 
 ## Accessing Terminal Mode
 
@@ -57,15 +68,16 @@ Use the Up and Down arrows to browse command history. Tab completes commands and
 
 ## 🚀 Getting Started
 
-To run this project locally:
+Use Node.js 24 to match CI.
 
 1. **Clone the repository**
    ```bash
    git clone https://github.com/VipulMadavi/my-portfolio.git
+   cd my-portfolio
    ```
 2. **Install dependencies**
    ```bash
-   npm install
+   npm ci
    ```
 3. **Start the dev server**
    ```bash
@@ -77,12 +89,6 @@ To run this project locally:
 Edit [the shared portfolio data](src/data/portfolio.js) for both views. Vite uses the same data for the page title, social descriptions and HTML fallback. Keep résumé links relative to the project and replace [the PDF](public/resume.pdf) when the résumé changes.
 
 Run `node --test` and `npm run build`. Check the homepage, `?mode=shell` and the résumé link in the production preview. Confirm the same graduation date, availability, project links and credentials appear in both views.
-
-## Release checks
-
-GitHub Actions runs the tests and build on Node 24. For a local release check, run `npm ci`, `node --test`, and `npm run build`. Serve the production build under the `/my-portfolio/` path to check both views and project deep links. Verify the social image and sitemap URLs after publishing to GitHub Pages.
-
-After PR checks pass and the PR is merged, run `npm run deploy` from a clean checkout of the merged `main` commit. GitHub Pages serves the build from `gh-pages`. Record the pre-release `gh-pages` commit before deploying. For V2 that rollback point is `ccf068b02a52d2b283ff7e8e04739c35128d22c4`. To roll back, republish that commit's built files as a new `gh-pages` commit, then recheck the live site.
 
 ## 📂 Project Structure
 
@@ -97,19 +103,13 @@ After PR checks pass and the PR is merged, run `npm run deploy` from a clean che
     │   ├── main.js         # Mode Selection Manager
     │   ├── style.css       # Base styles
     │   └── gui.css         # "Cloud Horizon" Theme Styles
-    ├── ROADMAP.md          # Release plans and progress
     ├── tests/              # Node regression tests
     └── README.md           # Core Documentation
 ```
 
-## 🗺️ V2 Roadmap
-- [ ] **BIOS Boot Screen**: Interactive "Select OS" startup sequence.
-- [ ] **Blog Integration**: Dynamic fetching of security writeups.
-- [ ] **Mobile CLI**: Optimized touch-terminal experience.
-
 ## 💡 A Note on Build Process
 
-While I used AI to speed up some of the repetitive coding and UI polishing, the core architecture, the dual-mode logic, and the overall design were entirely planned and built by me. I see AI as a great tool to boost productivity, but the creative direction and code auditing are all human-led.
+I used AI tools to help build, review, and test parts of this portfolio.
 
 ---
 
