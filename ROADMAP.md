@@ -4,6 +4,8 @@
 
 ### Phase 3 — visual redesign and project showcase
 
+- [x] Integrate the keyboard-accessible project explorer, direct project links and visible shell navigation. Verify the combined production build at seven viewport sizes from 320px to 1280px.
+
 - [x] Add expandable case studies with the problem, design decision, result and primary documentation for each featured project.
 - [x] Capture the public SignalPath dashboard and MineControl sign-in page. Illustrate the IAM analysis workflow and an example S3 finding.
 - [x] Respect the reduced-motion preference and pause the background animation when the tab is hidden.

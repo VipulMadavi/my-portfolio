@@ -95,7 +95,7 @@ export function mount(container) {
   window.addEventListener('scroll', updateCurrent, { passive: true });
   window.addEventListener('resize', updateCurrent);
   new ResizeObserver(updateCurrent).observe(container);
-  const target = sections.find(section => '#' + section.id === location.hash);
+  const target = document.getElementById(location.hash.slice(1));
   target?.scrollIntoView({ behavior: 'instant' });
   updateCurrent();
 }

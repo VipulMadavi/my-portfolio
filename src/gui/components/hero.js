@@ -3,12 +3,9 @@ import { escapeHtml } from '../../escape.js';
 
 function renderProjectPanel(project) {
   const title = escapeHtml(project.title);
-  const demoBadge = project.demo
-    ? `<span class="explorer-badge explorer-badge-live">${project.loginRequired ? 'Live · Login required' : 'Live demo'}</span>`
-    : '<span class="explorer-badge">Featured</span>';
 
   const demoLink = project.demo
-    ? `<a href="${escapeHtml(project.demo)}" target="_blank" rel="noopener noreferrer" class="explorer-link explorer-link-demo" aria-label="Live demo for ${title}${project.loginRequired ? ' (login required)' : ''}">Live Demo ↗</a>`
+    ? `<a href="${escapeHtml(project.demo)}" target="_blank" rel="noopener noreferrer" class="explorer-link explorer-link-demo" aria-label="Live demo for ${title}${project.loginRequired ? ' (login required)' : ''}">Demo${project.loginRequired ? ' (login required)' : ''} ↗</a>`
     : '';
 
   const tagsHtml = (project.tags || [])
@@ -19,10 +16,8 @@ function renderProjectPanel(project) {
     <div class="explorer-panel-inner">
       <div class="explorer-project-head">
         <div>
-          <span class="explorer-repo">repo // ${escapeHtml(project.repo)}</span>
           <h2 class="explorer-project-title">${title}</h2>
         </div>
-        ${demoBadge}
       </div>
       <p class="explorer-project-desc">${escapeHtml(project.description)}</p>
       <ul class="explorer-tags" aria-label="Technologies used in ${title}">
@@ -33,7 +28,7 @@ function renderProjectPanel(project) {
           Source ↗
         </a>
         ${demoLink}
-        <a href="#projects" class="explorer-jump-link">All projects ↓</a>
+        <a href="#project-${escapeHtml(project.repo.toLowerCase())}" class="explorer-jump-link">View project ↓</a>
       </div>
     </div>
   `;
@@ -57,7 +52,6 @@ export function renderHero(element) {
         tabindex="${selected ? '0' : '-1'}"
         data-project-index="${index}"
       >
-        <span class="explorer-tab-index">0${index + 1}</span>
         <span class="explorer-tab-text">
           <span class="explorer-tab-title">${escapeHtml(project.title)}</span>
           <span class="explorer-tab-stack">${escapeHtml(focusTag)}</span>
@@ -76,15 +70,10 @@ export function renderHero(element) {
               <span class="chrome-dot"></span>
               <span class="chrome-dot"></span>
             </span>
-            <span class="explorer-path">cloud-explorer://featured</span>
+            <span class="explorer-path">Project explorer</span>
           </div>
-          <a href="?mode=shell" class="explorer-mode-link" aria-label="Open interactive terminal mode">?mode=shell</a>
         </div>
         <div class="explorer-body">
-          <div class="explorer-header-row">
-            <span class="explorer-kicker">Featured builds</span>
-            <span class="explorer-counter" id="explorer-counter">01 / 0${featured.length}</span>
-          </div>
           <div class="explorer-tabs" role="tablist" aria-label="Featured projects">
             ${tabsHtml}
           </div>
@@ -109,7 +98,7 @@ export function renderHero(element) {
             <span class="status-dot" aria-hidden="true"></span>
             <span class="mono-subtitle">&gt; ${escapeHtml(profile.availability)} · ${escapeHtml(profile.location)}</span>
           </div>
-          <h1 class="hero-title glitch" data-text="${escapeHtml(profile.name)}">
+          <h1 class="hero-title">
             ${escapeHtml(profile.name)}
           </h1>
           <p class="hero-headline">${escapeHtml(profile.headline)}</p>
@@ -143,7 +132,6 @@ export function renderHero(element) {
   const tablist = element.querySelector('.explorer-tabs');
   const tabs = [...element.querySelectorAll('.explorer-tab')];
   const panel = element.querySelector('#explorer-panel');
-  const counter = element.querySelector('#explorer-counter');
   let activeIndex = 0;
 
   function selectProject(nextIndex, moveFocus = false) {
@@ -163,9 +151,6 @@ export function renderHero(element) {
 
     panel.setAttribute('aria-labelledby', `explorer-tab-${activeIndex}`);
     panel.innerHTML = renderProjectPanel(featured[activeIndex]);
-    if (counter) {
-      counter.textContent = `0${activeIndex + 1} / 0${featured.length}`;
-    }
 
     if (moveFocus) {
       tabs[activeIndex].focus();
