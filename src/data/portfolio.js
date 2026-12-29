@@ -83,10 +83,10 @@ export const projects = [
     study: {
       problem: 'Startup research needs consistent scoring while enrichment requests can be expensive to repeat.',
       decision: 'Keep AI calls server-side, cache enrichment responses and provide a demo workspace with sample companies.',
-      result: 'Visitors can explore rankings without an API key. Configured workspaces can enrich companies without exposing provider keys to the browser.',
+      result: 'Visitors can explore rankings for fictional companies without an API key. Website enrichment provides context separately and does not change scores.',
       evidence: 'blob/master/README.md',
     },
-    description: 'Ranks startups against an investment thesis using weighted criteria. Caching and rate limits control requests across AI providers.',
+    description: 'Unfinished venture research prototype that ranks fictional startups with fixed scoring weights. Optional AI enrichment summarizes company websites separately.',
     tags: ['TypeScript', 'Next.js', 'React'],
     demo: 'https://signalpath-ai.vercel.app/',
   },

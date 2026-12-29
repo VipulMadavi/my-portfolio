@@ -47,7 +47,8 @@ This order supersedes the June priorities below. Keep vanilla JS, Vite, GitHub P
 - [x] Use one shared data module for both modes. Store profile, experience, education, credentials, projects and links as data. Keep rendering separate. Compare against the PDF before each release.
 - [x] Replace third-year copy, generic title, rotating roles and stale availability messages across hero, contact, ticker, metadata and shell. Lead with Python, AWS security and backend work. Use “B.E. Computer Science, Class of 2027” and “View résumé”.
 - [x] Add QSkill Python Developer Intern (Jan–Feb 2026). Show the Flask sentiment app and house-price model on 1,460+ records. Move **Smart India Hackathon 2025 — Top 5 National Finalist** to achievements.
-- [ ] Link [Google Cybersecurity Professional Certificate](https://www.coursera.org/account/accomplishments/specialization/N2W4XDKAPKSV) (August 2024) and [IBM Cybersecurity Fundamentals](https://www.credly.com/badges/19abfaf3-5d42-4331-95c1-ddc960059416) (February 2025). Retrieve the public badge URL for Cisco Introduction to Cybersecurity (July 2025) before linking it.
+- [x] Link [Google Cybersecurity Professional Certificate](https://www.coursera.org/account/accomplishments/specialization/N2W4XDKAPKSV) (August 2024) and [IBM Cybersecurity Fundamentals](https://www.credly.com/badges/19abfaf3-5d42-4331-95c1-ddc960059416) (February 2025).
+- [ ] Confirm the public badge URL for Cisco Introduction to Cybersecurity (July 2025).
 
 ### 2. Put work first
 
@@ -55,7 +56,7 @@ Use this page order — introduction, featured projects, experience, skills, edu
 
 - [ ] [IAM-Hunter](https://github.com/VipulMadavi/IAM-Hunter) — show a sanitized sample finding, risk score and suggested action.
 - [ ] [S3 Sentinel](https://github.com/VipulMadavi/S3-Sentinel) — show a sample bucket report. Correct the GitHub About text before featuring it.
-- [ ] [SignalPath](https://github.com/VipulMadavi/signal-path) — show how ranking and caching work. Include the [demo](https://signalpath-ai.vercel.app/).
+- [x] [SignalPath](https://github.com/VipulMadavi/signal-path) — label it as an unfinished prototype with fictional data and separate enrichment. Include the [demo](https://signalpath-ai.vercel.app/).
 - [ ] [MineControl](https://github.com/VipulMadavi/MineControl) — show EC2 server management through screenshots or a short walkthrough. The hosted app requires login.
 - [x] Include [MarkRender](https://github.com/VipulMadavi/MarkRender), [SmartClaimr](https://github.com/VipulMadavi/SmartClaimr) and [AEStego](https://github.com/VipulMadavi/AEStego) under additional projects to cover the remaining work listed on Wellfound.
 - [ ] For each, explain the problem, personal contribution, one engineering decision and a verifiable result. Add source links in both modes. Keep older work in a compact list, including [Library Analytics](https://github.com/VipulMadavi/Library-Analytics-DAVIS) and [Solar-Scheduler](https://github.com/VipulMadavi/Solar-Scheduler), which now have public repos.
@@ -65,14 +66,14 @@ Use this page order — introduction, featured projects, experience, skills, edu
 - [x] Start loading the chosen view immediately and offer retry and résumé links on module failure.
 - [x] Provide static profile, résumé and contact links when JS is disabled. Keep any BIOS experience opt-in.
 - [x] Fix terminal input rendering in both echo and unknown commands with textContent. Scroll the output log, put the header inside the window, support small screens and let Escape or clear cancel effects and restore the log layout.
-- [ ] Add a visible Terminal link, preserve both existing query URLs, add history and résumé access. Generate banner and help from the same command list. Align README examples.
+- [x] Add a visible Terminal link, preserve both existing query URLs, add history and résumé access. Generate banner and help from the same command list. Align README examples.
 - [x] Expose menu state with aria-expanded and support Escape and focus return.
 - [ ] Finish reduced motion support in JS and CSS and remove clickable styling from inert elements.
 
 ### 4. Release checks
 
 - [ ] Update flagged dev dependencies and lockfile, rerun npm audit and build from a clean install. Add automated checks for both modes, links and shared content before automating Pages deployment.
-- [ ] Add a dedicated 1200×630 social image with an absolute URL and canonical URL.
+- [x] Add a dedicated 1200×630 social image with an absolute URL and canonical URL.
 - [x] Correct README license badge to match LICENSE and remove the unsupported sub-second claim.
 - [ ] Test narrow phones, short screens, keyboard-only use, reduced motion, long terminal output and direct section links. Check Lighthouse, PDF, social preview and deployment under /my-portfolio/.
 

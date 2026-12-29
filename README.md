@@ -40,9 +40,12 @@ Once inside the shell, try these commands:
 - `sys_info` — View education, experience, credentials and skills.
 - `projects` — Browse featured and additional projects, source code and demos.
 - `contact` — Find social links, email and résumé.
+- `resume` and `blog` — Open the résumé or technical blog.
 - `gui` — Switch back to Graphical Mode.
 - `clear` — Wipe the terminal screen.
 - `help` — Show all available commands.
+
+Use the Up and Down arrows to browse command history. Tab completes commands and also lets you move through the page.
 
 ---
 
@@ -78,6 +81,8 @@ Run `node --test` and `npm run build`. Check the homepage, `?mode=shell` and the
 ## Release checks
 
 GitHub Actions runs the tests and build on Node 24. For a local release check, run `npm ci`, `node --test`, and `npm run build`. Serve the production build under the `/my-portfolio/` path to check both views and project deep links. Verify the social image and sitemap URLs after publishing to GitHub Pages.
+
+After PR checks pass and the PR is merged, run `npm run deploy` from a clean checkout of the merged `main` commit. GitHub Pages serves the build from `gh-pages`. Record the pre-release `gh-pages` commit before deploying. For V2 that rollback point is `ccf068b02a52d2b283ff7e8e04739c35128d22c4`. To roll back, republish that commit's built files as a new `gh-pages` commit, then recheck the live site.
 
 ## 📂 Project Structure
 
